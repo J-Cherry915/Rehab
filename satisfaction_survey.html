@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고객만족도 설문 | 재활센터 물리치료실</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* ═══════════════════════════════════
+   DESIGN SYSTEM
+═══════════════════════════════════ */
+:root {
+  --teal:      #2a9d8f;
+  --teal-d:    #1f7a6e;
+  --teal-l:    #e8f7f5;
+  --amber:     #e9c46a;
+  --amber-d:   #c9a227;
+  --coral:     #e76f51;
+  --navy:      #1b2d45;
+  --navy-l:    #243a57;
+  --slate:     #4a5e74;
+  --silver:    #8fa3b1;
+  --fog:       #f2f6f8;
+  --white:     #ffffff;
+  --border:    #dde5ea;
+  --text:      #1e2d3d;
+  --muted:     #6e8394;
+
+  --shadow-sm: 0 2px 8px rgba(27,45,69,0.08);
+  --shadow-md: 0 8px 32px rgba(27,45,69,0.12);
+  --shadow-lg: 0 20px 60px rgba(27,45,69,0.18);
+
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--fog);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-l) 50%, #1a4a5e 100%);
+  padding: 48px 24px 80px;
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+.hero::before {
+  content:'';
+  position: absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 30%, rgba(42,157,143,0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 70%, rgba(233,196,106,0.12) 0%, transparent 70%);
+}
+.hero-pattern {
+  position: absolute; inset:0; opacity:0.04;
+  background-image: repeating-linear-gradient(
+    45deg, white 0, white 1px, transparent 0, transparent 50%
+  );
+  background-size: 28px 28px;
+}
+.hero-inner { position: relative; z-index:2; max-width: 620px; margin: 0 auto; }
+
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 40px; padding: 7px 18px; margin-bottom: 24px;
+  animation: fadeDown 0.5s ease both;
+}
+.hero-pill span { font-size: 12px; color: rgba(255,255,255,0.75); font-weight: 400; }
+.hero-pill strong { font-size: 12px; color: var(--amber); font-weight: 700; }
+
+.hero-icon {
+  width: 72px; height: 72px; border-radius: 20px;
+  background: linear-gradient(135deg, var(--teal), #44c2af);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px; margin: 0 auto 20px;
+  box-shadow: 0 8px 28px rgba(42,157,143,0.4);
+  animation: fadeDown 0.5s 0.05s ease both;
+}
+.hero-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 700; color: white;
+  line-height: 1.4; margin-bottom: 12px;
+  animation: fadeDown 0.5s 0.1s ease both;
+}
+.hero-title em { color: var(--amber); font-style: normal; }
+.hero-sub {
+  font-size: 14px; color: rgba(255,255,255,0.6);
+  font-weight: 300; line-height: 1.8;
+  animation: fadeDown 0.5s 0.15s ease both;
+}
+
+/* progress bar */
+.progress-wrap {
+  max-width: 440px; margin: 28px auto 0;
+  animation: fadeDown 0.5s 0.2s ease both;
+}
+.progress-labels {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: rgba(255,255,255,0.45);
+  margin-bottom: 8px;
+}
+.progress-bar-track {
+  height: 4px; background: rgba(255,255,255,0.12); border-radius: 4px;
+  position: relative;
+}
+.progress-bar-fill {
+  height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+.progress-pct {
+  position: absolute; right: 0; top: -22px;
+  font-size: 11px; font-weight: 700;
+  color: var(--amber); font-family: 'DM Mono', monospace;
+  transition: right 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+@keyframes fadeDown {
+  from { opacity:0; transform: translateY(-14px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ═══ MAIN CARD CONTAINER ═══ */
+.survey-wrap {
+  max-width: 660px; margin: -44px auto 0;
+  padding: 0 16px; position: relative; z-index: 10;
+}
+
+/* ═══ SECTION CARD ═══ */
+.s-card {
+  background: var(--white); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px; overflow: hidden;
+  border: 1px solid var(--border);
+  animation: slideUp 0.45s ease both;
+}
+@keyframes slideUp {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.s-card:nth-child(1) { animation-delay: 0.05s; }
+.s-card:nth-child(2) { animation-delay: 0.10s; }
+.s-card:nth-child(3) { animation-delay: 0.15s; }
+.s-card:nth-child(4) { animation-delay: 0.20s; }
+.s-card:nth-child(5) { animation-delay: 0.25s; }
+.s-card:nth-child(6) { animation-delay: 0.30s; }
+
+.s-card-header {
+  padding: 20px 24px 0;
+  display: flex; align-items: center; gap: 12px;
+}
+.s-card-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.s-card-title {
+  font-size: 15px; font-weight: 800; color: var(--navy);
+  letter-spacing: -0.3px;
+}
+.s-card-sub {
+  font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 400;
+}
+.s-card-body { padding: 20px 24px 24px; }
+
+/* section colors */
+.sec-info  .s-card-icon { background: #e8f7f5; }
+.sec-env   .s-card-icon { background: #eef2ff; }
+.sec-treat .s-card-icon { background: #fff4e6; }
+.sec-staff .s-card-icon { background: #f0faf0; }
+.sec-sys   .s-card-icon { background: #fef3f2; }
+.sec-open  .s-card-icon { background: #fdf8ee; }
+
+.sec-info  .s-card-title { color: var(--teal-d); }
+.sec-env   .s-card-title { color: #4a5acd; }
+.sec-treat .s-card-title { color: #c26a10; }
+.sec-staff .s-card-title { color: #2a7a2a; }
+.sec-sys   .s-card-title { color: #c0392b; }
+.sec-open  .s-card-title { color: #8a6a10; }
+
+/* section divider line */
+.s-card-divider {
+  height: 3px; margin: 0;
+}
+.sec-info  .s-card-divider { background: linear-gradient(90deg, var(--teal), transparent); }
+.sec-env   .s-card-divider { background: linear-gradient(90deg, #7c89e8, transparent); }
+.sec-treat .s-card-divider { background: linear-gradient(90deg, #e8a040, transparent); }
+.sec-staff .s-card-divider { background: linear-gradient(90deg, #4aaa4a, transparent); }
+.sec-sys   .s-card-divider { background: linear-gradient(90deg, var(--coral), transparent); }
+.sec-open  .s-card-divider { background: linear-gradient(90deg, var(--amber-d), transparent); }
+
+/* ═══ FORM ELEMENTS ═══ */
+.q-block { margin-bottom: 22px; }
+.q-block:last-child { margin-bottom: 0; }
+
+.q-label {
+  font-size: 13px; font-weight: 700; color: var(--text);
+  margin-bottom: 10px; display: flex; gap: 8px; align-items: flex-start;
+  line-height: 1.5;
+}
+.q-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 6px;
+  background: var(--navy); color: white;
+  font-size: 10px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+  font-family: 'DM Mono', monospace;
+}
+.required-star { color: var(--coral); font-weight: 900; }
+
+/* ── STAR RATING ── */
+.star-row {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.star-group { display: flex; gap: 4px; }
+.star {
+  font-size: 32px; cursor: pointer;
+  color: #dde5ea; transition: all 0.15s;
+  line-height: 1; user-select: none;
+}
+.star:hover, .star.active { color: var(--amber); transform: scale(1.15); }
+.star-label {
+  font-size: 12px; color: var(--muted); font-weight: 500;
+  margin-left: 8px; min-width: 60px;
+}
+
+/* ── NPS SCORE ── */
+.nps-row {
+  display: flex; gap: 5px; flex-wrap: wrap;
+}
+.nps-btn {
+  width: 44px; height: 44px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--fog);
+  font-size: 13px; font-weight: 700; color: var(--slate);
+  cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+}
+.nps-btn:hover { border-color: var(--teal); color: var(--teal); }
+.nps-btn.selected { background: var(--navy); border-color: var(--navy); color: white; }
+.nps-btn.s0,.nps-btn.s1,.nps-btn.s2,.nps-btn.s3,.nps-btn.s4,.nps-btn.s5,.nps-btn.s6 { }
+.nps-btn.s7,.nps-btn.s8 { }
+.nps-btn.s9,.nps-btn.s10 { }
+.nps-btn.selected.s0,.nps-btn.selected.s1,.nps-btn.selected.s2,
+.nps-btn.selected.s3,.nps-btn.selected.s4,.nps-btn.selected.s5,
+.nps-btn.selected.s6 { background: var(--coral); border-color: var(--coral); }
+.nps-btn.selected.s7,.nps-btn.selected.s8 { background: var(--amber-d); border-color: var(--amber-d); }
+.nps-btn.selected.s9,.nps-btn.selected.s10 { background: var(--teal); border-color: var(--teal); }
+.nps-legend {
+  display: flex; justify-content: space-between;
+  font-size: 10px; color: var(--muted); margin-top: 6px;
+}
+
+/* ── LIKERT / RADIO ── */
+.radio-group { display: flex; flex-direction: column; gap: 8px; }
+.radio-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--border); cursor: pointer;
+  transition: all 0.15s; background: var(--fog);
+}
+.radio-item:hover { border-color: var(--teal); background: var(--teal-l); }
+.radio-item.selected { border-color: var(--teal); background: var(--teal-l); }
+.radio-item input[type=radio] { display:none; }
+.radio-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--border); flex-shrink:0;
+  transition: all 0.15s; position: relative;
+  background: white;
+}
+.radio-item.selected .radio-dot {
+  border-color: var(--teal); background: var(--teal);
+}
+.radio-item.selected .radio-dot::after {
+  content:''; position: absolute;
+  inset: 3px; background: white; border-radius: 50%;
+}
+.radio-text { font-size: 13px; font-weight: 500; color: var(--text); }
+
+/* ── CHECKBOX GROUP ── */
+.check-group { display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--border); cursor: pointer;
+  transition: all 0.15s; background: var(--fog);
+}
+.check-item:hover { border-color: var(--teal); }
+.check-item.selected { border-color: var(--teal); background: var(--teal-l); }
+.check-item input[type=checkbox] { display:none; }
+.check-box {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 2px solid var(--border); flex-shrink:0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; background: white;
+}
+.check-item.selected .check-box {
+  background: var(--teal); border-color: var(--teal); color: white;
+  font-size: 11px; font-weight: 900;
+}
+.check-text { font-size: 13px; font-weight: 500; color: var(--text); }
+
+/* ── INLINE LIKERT TABLE ── */
+.likert-table { width: 100%; border-collapse: collapse; }
+.likert-table th {
+  font-size: 10px; font-weight: 700; color: var(--muted);
+  text-align: center; padding: 6px 4px;
+  border-bottom: 2px solid var(--border);
+}
+.likert-table th:first-child { text-align: left; width: 40%; }
+.likert-table td {
+  padding: 9px 4px; text-align: center;
+  border-bottom: 1px solid var(--border); font-size: 13px;
+}
+.likert-table td:first-child { text-align: left; font-size: 12px; font-weight: 500; padding-left: 4px; }
+.likert-table tr:last-child td { border-bottom: none; }
+.likert-table tr:hover td { background: var(--fog); }
+.likert-radio {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: all 0.15s; background: white;
+}
+.likert-radio.selected { background: var(--teal); border-color: var(--teal); }
+.likert-radio.selected::after { content:'●'; color:white; font-size:8px; }
+
+/* ── TEXTAREA ── */
+.form-textarea {
+  width: 100%; padding: 12px 16px;
+  border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px; color: var(--text); background: var(--fog);
+  resize: vertical; min-height: 90px; line-height: 1.7;
+  transition: all 0.2s; outline: none;
+}
+.form-textarea:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(42,157,143,0.1); }
+.char-count { font-size: 11px; color: var(--muted); text-align: right; margin-top: 4px; font-family: 'DM Mono', monospace; }
+
+/* ── FORM INPUT ── */
+.form-input, .form-select {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px; color: var(--text); background: var(--fog);
+  transition: all 0.2s; outline: none; -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus {
+  border-color: var(--teal); background: white;
+  box-shadow: 0 0 0 3px rgba(42,157,143,0.1);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ═══ SUBMIT AREA ═══ */
+.submit-card {
+  background: var(--white); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md); border: 1px solid var(--border);
+  padding: 28px 24px; margin-bottom: 16px;
+  animation: slideUp 0.45s 0.32s ease both;
+}
+.privacy-box {
+  background: var(--fog); border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); padding: 14px 16px;
+  font-size: 12px; color: var(--muted); line-height: 1.8;
+  margin-bottom: 16px;
+}
+.privacy-box strong { color: var(--slate); }
+.agree-label {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 600; color: var(--navy);
+  cursor: pointer; margin-bottom: 20px;
+}
+.agree-label input { width:16px; height:16px; accent-color: var(--teal); cursor:pointer; }
+
+.btn-submit {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--teal-d), var(--teal));
+  color: white; border: none; border-radius: var(--r-md);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 16px; font-weight: 800; cursor: pointer;
+  transition: all 0.2s; letter-spacing: -0.3px;
+  box-shadow: 0 6px 24px rgba(42,157,143,0.35);
+  position: relative; overflow: hidden;
+}
+.btn-submit::before {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,157,143,0.45); }
+.btn-submit:active { transform: translateY(0); }
+.btn-submit:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+
+/* ═══ SUCCESS SCREEN ═══ */
+#successScreen {
+  display:none;
+  background: var(--white); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  padding: 48px 32px; text-align: center;
+  margin-bottom: 16px;
+}
+.success-anim {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), #44d4b8);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; margin: 0 auto 24px;
+  box-shadow: 0 10px 40px rgba(42,157,143,0.4);
+  animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes popIn { from{opacity:0;transform:scale(0.3)} to{opacity:1;transform:scale(1)} }
+.success-title { font-family:'Noto Serif KR',serif; font-size:24px; font-weight:700; color:var(--navy); margin-bottom:10px; }
+.success-msg { font-size:14px; color:var(--muted); line-height:1.8; margin-bottom:28px; }
+.reward-box {
+  background: linear-gradient(135deg, #fffbea, #fff8d6);
+  border: 2px solid var(--amber);
+  border-radius: var(--r-md); padding: 18px 20px; margin-bottom: 24px;
+  display:flex; align-items:center; gap:14px;
+}
+.reward-icon { font-size: 32px; }
+.reward-text { text-align:left; }
+.reward-text strong { font-size:15px; color: var(--amber-d); display:block; margin-bottom:2px; }
+.reward-text span { font-size:12px; color: var(--muted); }
+.btn-reset {
+  padding: 12px 32px; border-radius: var(--r-sm);
+  background: var(--fog); border: 1.5px solid var(--border);
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:13px; font-weight:700; color:var(--slate); cursor:pointer;
+  transition:all 0.15s;
+}
+.btn-reset:hover { border-color:var(--navy); color:var(--navy); }
+
+/* ═══ QR SECTION ═══ */
+.qr-section {
+  background: var(--navy);
+  border-radius: var(--r-lg);
+  padding: 32px 24px;
+  margin-bottom: 16px;
+  text-align: center;
+  animation: slideUp 0.45s 0.38s ease both;
+}
+.qr-section h3 { font-size:16px; font-weight:800; color:white; margin-bottom:6px; }
+.qr-section p { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:20px; }
+.qr-input-row {
+  display:flex; gap:8px; margin-bottom:16px;
+}
+.qr-url-input {
+  flex:1; padding: 10px 14px; border-radius: var(--r-sm);
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08); color: white;
+  font-family:'Noto Sans KR',sans-serif; font-size:13px; outline:none;
+}
+.qr-url-input::placeholder { color:rgba(255,255,255,0.3); }
+.qr-url-input:focus { border-color: var(--teal); background: rgba(255,255,255,0.12); }
+.btn-gen-qr {
+  padding: 10px 18px; border-radius: var(--r-sm);
+  background: var(--teal); border:none; color:white;
+  font-family:'Noto Sans KR',sans-serif; font-size:13px; font-weight:700;
+  cursor:pointer; transition:background 0.15s; white-space:nowrap;
+}
+.btn-gen-qr:hover { background: var(--teal-d); }
+.qr-display {
+  display:none; margin-top:4px;
+}
+.qr-canvas-wrap {
+  display:inline-block; padding:16px; background:white; border-radius:14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3); margin-bottom:16px;
+}
+#qrcode canvas, #qrcode img { display:block; }
+.qr-action-btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.btn-qr-act {
+  padding:9px 18px; border-radius:var(--r-sm);
+  font-family:'Noto Sans KR',sans-serif; font-size:12px; font-weight:700;
+  cursor:pointer; transition:all 0.15s; border: 1.5px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08); color:rgba(255,255,255,0.85);
+}
+.btn-qr-act:hover { background:rgba(255,255,255,0.18); border-color:rgba(255,255,255,0.5); }
+.qr-print-hint { font-size:11px; color:rgba(255,255,255,0.35); margin-top:12px; }
+
+/* ═══ ERROR ═══ */
+.err-msg { font-size:11px; color:var(--coral); margin-top:5px; display:none; }
+.err-msg.show { display:block; }
+.field-err .form-textarea, .field-err .form-input { border-color:var(--coral); }
+
+/* ═══ PRINT ═══ */
+@media print {
+  .hero, .qr-section, .btn-submit, .submit-card { page-break-inside: avoid; }
+}
+
+@media (max-width: 480px) {
+  .s-card-body { padding:16px; }
+  .form-row { grid-template-columns:1fr; }
+  .nps-btn { width:36px; height:36px; font-size:11px; }
+  .likert-table th, .likert-table td { font-size:10px; padding:6px 2px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+    <div class="hero-pill"><span>🏥</span><strong>재활센터</strong><span>물리치료실 고객만족도 조사</span></div>
+    <div class="hero-icon">📋</div>
+    <h1 class="hero-title">소중한 의견으로<br><em>더 나은 치료</em>를 만들겠습니다</h1>
+    <p class="hero-sub">응답 소요시간 약 3~5분 · 모든 응답은 익명으로 처리됩니다<br>설문 참여 시 음료 쿠폰을 드립니다 ☕</p>
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span>진행률</span><span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SURVEY BODY ═══ -->
+<div class="survey-wrap" id="surveyBody">
+
+  <!-- ── SECTION 0: 기본 정보 ── -->
+  <div class="s-card sec-info">
+    <div class="s-card-divider"></div>
+    <div class="s-card-header">
+      <div class="s-card-icon">👤</div>
+      <div>
+        <div class="s-card-title">기본 정보</div>
+        <div class="s-card-sub">치료 경험을 파악하기 위한 기본 정보입니다</div>
+      </div>
+    </div>
+    <div class="s-card-body">
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">1</span> 이용하신 치료실은 어디입니까? <span class="required-star">*</span></div>
+        <div class="radio-group" id="rg-room">
+          <label class="radio-item" onclick="selectRadio(this,'room')"><input type="radio" name="room" value="A"><div class="radio-dot"></div><span class="radio-text">A실 (특수치료)</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'room')"><input type="radio" name="room" value="B"><div class="radio-dot"></div><span class="radio-text">B실 (특수치료)</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'room')"><input type="radio" name="room" value="C"><div class="radio-dot"></div><span class="radio-text">C실 (특수치료)</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'room')"><input type="radio" name="room" value="D"><div class="radio-dot"></div><span class="radio-text">D실 (도수치료)</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'room')"><input type="radio" name="room" value="E"><div class="radio-dot"></div><span class="radio-text">E실 (도수치료)</span></label>
+        </div>
+        <div class="err-msg" id="err-room">치료실을 선택해주세요</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">2</span> 방문 횟수는 어느 정도입니까?</div>
+        <div class="radio-group" id="rg-visits">
+          <label class="radio-item" onclick="selectRadio(this,'visits')"><input type="radio" name="visits" value="처음"><div class="radio-dot"></div><span class="radio-text">처음 방문</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'visits')"><input type="radio" name="visits" value="2-5회"><div class="radio-dot"></div><span class="radio-text">2~5회</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'visits')"><input type="radio" name="visits" value="6-10회"><div class="radio-dot"></div><span class="radio-text">6~10회</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'visits')"><input type="radio" name="visits" value="11회이상"><div class="radio-dot"></div><span class="radio-text">11회 이상</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">3</span> 주요 치료 부위는 어디입니까?</div>
+        <div class="check-group" id="cg-area">
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">허리·척추</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">목·경추</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">어깨</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">무릎</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">고관절</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">발목·족부</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">팔꿈치·손목</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">기타</span></label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION 1: 시설 환경 ── -->
+  <div class="s-card sec-env">
+    <div class="s-card-divider"></div>
+    <div class="s-card-header">
+      <div class="s-card-icon">🏢</div>
+      <div>
+        <div class="s-card-title">시설 및 환경</div>
+        <div class="s-card-sub">물리치료실의 시설과 환경에 대한 만족도</div>
+      </div>
+    </div>
+    <div class="s-card-body">
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">4</span> 시설 환경 항목별 만족도를 평가해주세요 <span class="required-star">*</span></div>
+        <table class="likert-table">
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>매우<br>불만</th><th>불만</th><th>보통</th><th>만족</th><th>매우<br>만족</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-key="env-clean">
+              <td>청결도 및 위생 상태</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-clean',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-clean',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-clean',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-clean',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-clean',5)"></div></td>
+            </tr>
+            <tr data-key="env-equip">
+              <td>의료 장비 및 기구</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-equip',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-equip',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-equip',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-equip',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-equip',5)"></div></td>
+            </tr>
+            <tr data-key="env-comfort">
+              <td>치료 공간의 쾌적함</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-comfort',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-comfort',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-comfort',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-comfort',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-comfort',5)"></div></td>
+            </tr>
+            <tr data-key="env-privacy">
+              <td>프라이버시 보호 (커튼 등)</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-privacy',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-privacy',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-privacy',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-privacy',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-privacy',5)"></div></td>
+            </tr>
+            <tr data-key="env-access">
+              <td>접근성 및 주차 편의</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-access',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-access',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-access',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-access',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'env-access',5)"></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: 치료 품질 ── -->
+  <div class="s-card sec-treat">
+    <div class="s-card-divider"></div>
+    <div class="s-card-header">
+      <div class="s-card-icon">💊</div>
+      <div>
+        <div class="s-card-title">치료 품질</div>
+        <div class="s-card-sub">치료 내용과 효과에 대한 만족도</div>
+      </div>
+    </div>
+    <div class="s-card-body">
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">5</span> 전반적인 치료 품질을 별점으로 평가해주세요 <span class="required-star">*</span></div>
+        <div class="star-row">
+          <div class="star-group" id="star-quality">
+            <span class="star" data-v="1" onclick="selectStar('quality',1)">★</span>
+            <span class="star" data-v="2" onclick="selectStar('quality',2)">★</span>
+            <span class="star" data-v="3" onclick="selectStar('quality',3)">★</span>
+            <span class="star" data-v="4" onclick="selectStar('quality',4)">★</span>
+            <span class="star" data-v="5" onclick="selectStar('quality',5)">★</span>
+          </div>
+          <span class="star-label" id="star-quality-label">선택 안 함</span>
+        </div>
+        <div class="err-msg" id="err-star-quality">별점을 선택해주세요</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">6</span> 치료 항목별 만족도를 평가해주세요 <span class="required-star">*</span></div>
+        <table class="likert-table">
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>매우<br>불만</th><th>불만</th><th>보통</th><th>만족</th><th>매우<br>만족</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-key="tr-explain">
+              <td>치료 전 충분한 설명</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-explain',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-explain',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-explain',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-explain',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-explain',5)"></div></td>
+            </tr>
+            <tr data-key="tr-effect">
+              <td>치료 효과 및 증상 개선</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-effect',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-effect',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-effect',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-effect',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-effect',5)"></div></td>
+            </tr>
+            <tr data-key="tr-time">
+              <td>치료 시간의 적절성</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-time',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-time',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-time',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-time',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-time',5)"></div></td>
+            </tr>
+            <tr data-key="tr-pain">
+              <td>치료 중 통증 관리</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-pain',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-pain',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-pain',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-pain',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-pain',5)"></div></td>
+            </tr>
+            <tr data-key="tr-custom">
+              <td>개인 맞춤형 치료 여부</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-custom',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-custom',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-custom',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-custom',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'tr-custom',5)"></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: 직원 서비스 ── -->
+  <div class="s-card sec-staff">
+    <div class="s-card-divider"></div>
+    <div class="s-card-header">
+      <div class="s-card-icon">👩‍⚕️</div>
+      <div>
+        <div class="s-card-title">직원 서비스</div>
+        <div class="s-card-sub">치료사 및 직원의 응대 서비스 평가</div>
+      </div>
+    </div>
+    <div class="s-card-body">
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">7</span> 담당 치료사에 대한 전반적인 만족도는?</div>
+        <div class="star-row">
+          <div class="star-group" id="star-staff">
+            <span class="star" data-v="1" onclick="selectStar('staff',1)">★</span>
+            <span class="star" data-v="2" onclick="selectStar('staff',2)">★</span>
+            <span class="star" data-v="3" onclick="selectStar('staff',3)">★</span>
+            <span class="star" data-v="4" onclick="selectStar('staff',4)">★</span>
+            <span class="star" data-v="5" onclick="selectStar('staff',5)">★</span>
+          </div>
+          <span class="star-label" id="star-staff-label">선택 안 함</span>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">8</span> 직원 서비스 항목별 만족도</div>
+        <table class="likert-table">
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>매우<br>불만</th><th>불만</th><th>보통</th><th>만족</th><th>매우<br>만족</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-key="st-kind">
+              <td>친절함과 배려</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-kind',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-kind',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-kind',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-kind',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-kind',5)"></div></td>
+            </tr>
+            <tr data-key="st-expert">
+              <td>전문성 및 숙련도</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-expert',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-expert',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-expert',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-expert',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-expert',5)"></div></td>
+            </tr>
+            <tr data-key="st-listen">
+              <td>환자 의견 경청 태도</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-listen',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-listen',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-listen',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-listen',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-listen',5)"></div></td>
+            </tr>
+            <tr data-key="st-recept">
+              <td>접수 및 안내 서비스</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-recept',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-recept',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-recept',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-recept',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'st-recept',5)"></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: 예약 시스템 ── -->
+  <div class="s-card sec-sys">
+    <div class="s-card-divider"></div>
+    <div class="s-card-header">
+      <div class="s-card-icon">📅</div>
+      <div>
+        <div class="s-card-title">예약 및 운영 시스템</div>
+        <div class="s-card-sub">예약, 대기, 운영 방식에 대한 평가</div>
+      </div>
+    </div>
+    <div class="s-card-body">
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">9</span> 예약 방법은 어떻게 이용하셨습니까?</div>
+        <div class="check-group" id="cg-bookmethod">
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">전화 예약</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">온라인 폼 예약</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">QR코드 스캔</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">방문 직접 예약</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">기타</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">10</span> 예약 및 시스템 항목별 만족도</div>
+        <table class="likert-table">
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>매우<br>불만</th><th>불만</th><th>보통</th><th>만족</th><th>매우<br>만족</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-key="sys-easy">
+              <td>예약 편리성</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-easy',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-easy',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-easy',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-easy',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-easy',5)"></div></td>
+            </tr>
+            <tr data-key="sys-wait">
+              <td>대기 시간의 적절성</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-wait',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-wait',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-wait',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-wait',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-wait',5)"></div></td>
+            </tr>
+            <tr data-key="sys-hour">
+              <td>운영 시간 (09:00~18:00)</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-hour',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-hour',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-hour',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-hour',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-hour',5)"></div></td>
+            </tr>
+            <tr data-key="sys-fee">
+              <td>비용 대비 만족도</td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-fee',1)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-fee',2)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-fee',3)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-fee',4)"></div></td>
+              <td><div class="likert-radio" onclick="selectLikert(this,'sys-fee',5)"></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">11</span> 향후 어떤 예약 방법을 선호하십니까? <span class="required-star">*</span></div>
+        <div class="radio-group" id="rg-prefer">
+          <label class="radio-item" onclick="selectRadio(this,'prefer')"><input type="radio" name="prefer" value="전화"><div class="radio-dot"></div><span class="radio-text">📞 전화 예약</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'prefer')"><input type="radio" name="prefer" value="온라인폼"><div class="radio-dot"></div><span class="radio-text">💻 온라인 폼 예약</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'prefer')"><input type="radio" name="prefer" value="앱"><div class="radio-dot"></div><span class="radio-text">📱 모바일 앱</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'prefer')"><input type="radio" name="prefer" value="카카오톡"><div class="radio-dot"></div><span class="radio-text">💬 카카오톡 예약</span></label>
+          <label class="radio-item" onclick="selectRadio(this,'prefer')"><input type="radio" name="prefer" value="방문"><div class="radio-dot"></div><span class="radio-text">🏥 방문 직접 예약</span></label>
+        </div>
+        <div class="err-msg" id="err-prefer">선호 예약 방법을 선택해주세요</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: NPS + 개방형 ── -->
+  <div class="s-card sec-open">
+    <div class="s-card-divider"></div>
+    <div class="s-card-header">
+      <div class="s-card-icon">💬</div>
+      <div>
+        <div class="s-card-title">종합 평가 및 의견</div>
+        <div class="s-card-sub">전반적인 만족도와 자유로운 의견을 남겨주세요</div>
+      </div>
+    </div>
+    <div class="s-card-body">
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">12</span> 재활센터를 지인에게 추천할 의향이 있으십니까? <span class="required-star">*</span><br><span style="font-size:11px;color:var(--muted);font-weight:400;margin-left:28px;">0 = 전혀 없음 &nbsp;/&nbsp; 10 = 매우 강하게 추천</span></div>
+        <div class="nps-row" id="npsRow">
+          <div class="nps-btn s0" onclick="selectNPS(0)">0</div>
+          <div class="nps-btn s1" onclick="selectNPS(1)">1</div>
+          <div class="nps-btn s2" onclick="selectNPS(2)">2</div>
+          <div class="nps-btn s3" onclick="selectNPS(3)">3</div>
+          <div class="nps-btn s4" onclick="selectNPS(4)">4</div>
+          <div class="nps-btn s5" onclick="selectNPS(5)">5</div>
+          <div class="nps-btn s6" onclick="selectNPS(6)">6</div>
+          <div class="nps-btn s7" onclick="selectNPS(7)">7</div>
+          <div class="nps-btn s8" onclick="selectNPS(8)">8</div>
+          <div class="nps-btn s9" onclick="selectNPS(9)">9</div>
+          <div class="nps-btn s10" onclick="selectNPS(10)">10</div>
+        </div>
+        <div class="nps-legend">
+          <span>😞 비추천</span><span>😐 중립</span><span>😊 적극 추천</span>
+        </div>
+        <div class="err-msg" id="err-nps">점수를 선택해주세요</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">13</span> 가장 만족스러웠던 점은 무엇인가요?</div>
+        <textarea class="form-textarea" id="inp-good" placeholder="예) 치료사 선생님이 매우 친절하고 치료 효과가 좋았습니다..." maxlength="500" oninput="countChars('good')"></textarea>
+        <div class="char-count"><span id="cnt-good">0</span>/500</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">14</span> 개선이 필요한 점이나 불편하셨던 점은?</div>
+        <textarea class="form-textarea" id="inp-improve" placeholder="솔직한 의견을 남겨주시면 서비스 개선에 큰 도움이 됩니다..." maxlength="500" oninput="countChars('improve')"></textarea>
+        <div class="char-count"><span id="cnt-improve">0</span>/500</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">15</span> 추가로 원하시는 치료 프로그램이나 서비스는?</div>
+        <div class="check-group" id="cg-wish">
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">야간 치료 시간 연장</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">토요일 운영</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">온라인 상담 서비스</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">치료 경과 기록 앱</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">집에서 할 수 있는 운동 가이드</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><div class="check-box">✓</div><span class="check-text">복지 할인 프로그램</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">16</span> 기타 자유 의견</div>
+        <textarea class="form-textarea" id="inp-etc" placeholder="그 외 하고 싶은 말씀을 자유롭게 적어주세요..." maxlength="300" oninput="countChars('etc')"></textarea>
+        <div class="char-count"><span id="cnt-etc">0</span>/300</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SUBMIT ── -->
+  <div class="submit-card">
+    <div class="privacy-box">
+      <strong>개인정보 수집 안내</strong><br>
+      본 설문은 <strong>완전 익명</strong>으로 처리되며, 어떠한 개인 식별 정보도 수집하지 않습니다.
+      수집된 의견은 서비스 품질 향상 목적으로만 활용되며, 제3자에게 제공되지 않습니다.
+      설문 응답 데이터는 6개월 후 자동 삭제됩니다.
+    </div>
+    <label class="agree-label">
+      <input type="checkbox" id="agreeChk"> 위 내용을 확인했으며 설문에 참여합니다
+    </label>
+    <div class="err-msg show" id="err-agree" style="display:none">동의에 체크해주세요</div>
+    <button class="btn-submit" id="submitBtn" onclick="submitSurvey()">
+      📝 설문 제출하기
+    </button>
+  </div>
+
+  <!-- ── SUCCESS ── -->
+  <div id="successScreen">
+    <div class="success-anim">✓</div>
+    <div class="success-title">소중한 의견 감사합니다!</div>
+    <p class="success-msg">
+      응답하신 내용은 물리치료실 서비스 개선에<br>
+      소중하게 활용하겠습니다. 빠른 쾌유를 바랍니다. 💚
+    </p>
+    <div class="reward-box">
+      <div class="reward-icon">☕</div>
+      <div class="reward-text">
+        <strong>음료 쿠폰 혜택 안내</strong>
+        <span>접수 데스크에서 이 화면을 보여주시면<br>음료 쿠폰을 드립니다!</span>
+      </div>
+    </div>
+    <button class="btn-reset" onclick="resetSurvey()">🔄 새로 응답하기</button>
+  </div>
+
+  <!-- ── QR GENERATOR ── -->
+  <div class="qr-section">
+    <h3>📲 이 설문지의 QR코드 생성</h3>
+    <p>설문지 URL을 입력하면 환자용 QR코드가 생성됩니다<br>대기실·치료실 입구에 출력해 붙여두세요</p>
+    <div class="qr-input-row">
+      <input class="qr-url-input" id="qrUrlIn" placeholder="https://forms.gle/설문URL 또는 이 페이지 URL 입력...">
+      <button class="btn-gen-qr" onclick="genQR()">QR 생성</button>
+    </div>
+    <div class="qr-display" id="qrDisplay">
+      <div class="qr-canvas-wrap">
+        <div id="qrcode"></div>
+      </div>
+      <div class="qr-action-btns">
+        <button class="btn-qr-act" onclick="dlQR()">⬇ 이미지 저장</button>
+        <button class="btn-qr-act" onclick="printQR()">🖨 QR 인쇄</button>
+        <button class="btn-qr-act" onclick="printPoster()">📄 안내 포스터 인쇄</button>
+      </div>
+      <div class="qr-print-hint">※ 인쇄 후 병원 대기실, 접수 데스크, 치료실 입구에 부착하세요</div>
+    </div>
+  </div>
+
+</div><!-- /survey-wrap -->
+
+<script>
+// ═══════════════════════════════════
+// STATE
+// ═══════════════════════════════════
+const answers = {
+  stars: {}, likerts: {}, radios: {}, nps: null
+};
+let totalQuestions = 4; // required: room, star-quality, prefer, nps
+let answered = 0;
+
+const STAR_LABELS = ['','별로예요','아쉬워요','보통이에요','좋아요','최고예요!'];
+
+// ═══════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════
+function selectRadio(el, name) {
+  const group = el.closest('.radio-group') || el.parentElement;
+  group.querySelectorAll('.radio-item').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+  answers.radios[name] = el.querySelector('input')?.value || el.querySelector('.radio-text')?.textContent;
+  updateProgress();
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('selected');
+  if (el.classList.contains('selected'))
+    el.querySelector('.check-box').textContent = '✓';
+  else
+    el.querySelector('.check-box').textContent = '✓';
+}
+
+function selectStar(key, val) {
+  const group = document.getElementById('star-' + key);
+  group.querySelectorAll('.star').forEach((s, i) => {
+    s.classList.toggle('active', i < val);
+  });
+  answers.stars[key] = val;
+  const lbl = document.getElementById('star-' + key + '-label');
+  if (lbl) lbl.textContent = STAR_LABELS[val] || '';
+  updateProgress();
+}
+
+function selectLikert(el, key, val) {
+  const row = el.closest('tr');
+  row.querySelectorAll('.likert-radio').forEach(r => r.classList.remove('selected'));
+  el.classList.add('selected');
+  if (!answers.likerts[key]) answers.likerts[key] = {};
+  answers.likerts[key] = val;
+  updateProgress();
+}
+
+function selectNPS(val) {
+  document.querySelectorAll('.nps-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.nps-btn')[val].classList.add('selected');
+  answers.nps = val;
+  updateProgress();
+}
+
+function countChars(id) {
+  const el = document.getElementById('inp-' + id);
+  document.getElementById('cnt-' + id).textContent = el.value.length;
+}
+
+// ═══════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════
+function updateProgress() {
+  let done = 0;
+  if (answers.radios['room']) done++;
+  if (answers.stars['quality']) done++;
+  if (answers.radios['prefer']) done++;
+  if (answers.nps !== null) done++;
+  const pct = Math.round((done / totalQuestions) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+// ═══════════════════════════════════
+// VALIDATION + SUBMIT
+// ═══════════════════════════════════
+function showErr(id, show) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = show ? 'block' : 'none';
+}
+
+function submitSurvey() {
+  let ok = true;
+
+  if (!answers.radios['room'])     { showErr('err-room', true);         ok=false; } else showErr('err-room', false);
+  if (!answers.stars['quality'])   { showErr('err-star-quality', true); ok=false; } else showErr('err-star-quality', false);
+  if (!answers.radios['prefer'])   { showErr('err-prefer', true);       ok=false; } else showErr('err-prefer', false);
+  if (answers.nps === null)        { showErr('err-nps', true);          ok=false; } else showErr('err-nps', false);
+  if (!document.getElementById('agreeChk').checked) { showErr('err-agree', true); ok=false; } else showErr('err-agree', false);
+
+  if (!ok) {
+    // scroll to first error
+    const firstErr = document.querySelector('.err-msg[style*="block"]');
+    if (firstErr) firstErr.scrollIntoView({ behavior:'smooth', block:'center' });
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = '제출 중...'; btn.disabled = true;
+
+  setTimeout(() => {
+    // hide survey, show success
+    document.getElementById('surveyBody').querySelectorAll('.s-card, .submit-card').forEach(c => c.style.display='none');
+    document.getElementById('successScreen').style.display = 'block';
+    document.getElementById('successScreen').scrollIntoView({ behavior:'smooth' });
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressPct').textContent = '100%';
+    btn.textContent = '📝 설문 제출하기'; btn.disabled = false;
+  }, 1000);
+}
+
+function resetSurvey() {
+  location.reload();
+}
+
+// ═══════════════════════════════════
+// QR GENERATOR
+// ═══════════════════════════════════
+let qrObj = null;
+function genQR() {
+  const url = document.getElementById('qrUrlIn').value.trim();
+  if (!url) { alert('URL을 입력해주세요'); return; }
+  document.getElementById('qrcode').innerHTML = '';
+  qrObj = new QRCode(document.getElementById('qrcode'), {
+    text: url, width: 180, height: 180,
+    colorDark: '#1b2d45', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+  document.getElementById('qrDisplay').style.display = 'block';
+}
+
+function dlQR() {
+  const canvas = document.querySelector('#qrcode canvas');
+  if (!canvas) { alert('먼저 QR코드를 생성해주세요'); return; }
+  const a = document.createElement('a');
+  a.download = '재활센터_고객만족도_QR.png';
+  a.href = canvas.toDataURL(); a.click();
+}
+
+function printQR() {
+  const canvas = document.querySelector('#qrcode canvas');
+  if (!canvas) { alert('먼저 QR코드를 생성해주세요'); return; }
+  const w = window.open('');
+  w.document.write(`<html><head><title>QR 인쇄</title></head><body style="text-align:center;font-family:sans-serif;padding:48px;">
+    <img src="${canvas.toDataURL()}" style="width:260px;border:3px solid #dde5ea;border-radius:12px;padding:12px;">
+    <h2 style="margin-top:20px;color:#1b2d45;">재활센터 고객만족도 설문</h2>
+    <p style="color:#6e8394;font-size:14px;">스마트폰으로 스캔하여 설문에 참여해주세요</p>
+    <script>window.onload=()=>window.print()<\/script></body></html>`);
+}
+
+function printPoster() {
+  const canvas = document.querySelector('#qrcode canvas');
+  if (!canvas) { alert('먼저 QR코드를 생성해주세요'); return; }
+  const w = window.open('');
+  w.document.write(`<!DOCTYPE html><html><head>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;background:#f2f6f8;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Noto Sans KR',sans-serif;}
+    .poster{background:white;border-radius:24px;padding:48px 40px;max-width:380px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.12);}
+    .p-top{background:linear-gradient(135deg,#1b2d45,#243a57);border-radius:16px;padding:24px 20px 20px;margin-bottom:24px;color:white;}
+    .p-icon{font-size:44px;margin-bottom:10px;}
+    .p-title{font-size:20px;font-weight:900;margin-bottom:4px;}
+    .p-sub{font-size:12px;opacity:0.6;}
+    .qr-wrap{border:3px solid #dde5ea;border-radius:14px;padding:14px;display:inline-block;margin:4px 0 16px;}
+    .p-desc{font-size:13px;color:#4a5e74;line-height:1.8;margin-bottom:20px;}
+    .p-reward{background:linear-gradient(135deg,#fffbea,#fff8d6);border:2px solid #e9c46a;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:left;}
+    .p-reward-icon{font-size:28px;}
+    .p-reward-txt strong{font-size:14px;color:#c9a227;display:block;}
+    .p-reward-txt span{font-size:11px;color:#888;}
+    .p-phone{margin-top:18px;font-size:12px;color:#8fa3b1;}
+  </style></head><body>
+  <div class="poster">
+    <div class="p-top">
+      <div class="p-icon">📋</div>
+      <div class="p-title">고객만족도 설문</div>
+      <div class="p-sub">물리치료실 서비스 개선을 위한 소중한 의견</div>
+    </div>
+    <div class="qr-wrap"><img src="${canvas.toDataURL()}" style="width:180px;display:block;"></div>
+    <div class="p-desc">📱 스마트폰 카메라로 QR코드를 스캔하시면<br>설문 페이지로 바로 연결됩니다<br><br>⏱ 소요 시간 약 3~5분 · 완전 익명 처리</div>
+    <div class="p-reward">
+      <div class="p-reward-icon">☕</div>
+      <div class="p-reward-txt">
+        <strong>참여 감사 혜택!</strong>
+        <span>설문 완료 후 접수 데스크에서<br>음료 쿠폰을 받으실 수 있습니다</span>
+      </div>
+    </div>
+    <div class="p-phone">문의: ☎ 043-000-0000 (평일 09:00~18:00)</div>
+  </div>
+  <script>window.onload=()=>window.print()<\/script></body></html>`);
+}
+</script>
+</body>
+</html>
