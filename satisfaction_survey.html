@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>고객만족도 설문 | 재활센터 물리치료실</title>
+<title>고객만족도 설문 | 튼튼병원 재활/물리치료센터</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -509,10 +509,10 @@ body {
 <div class="hero">
   <div class="hero-pattern"></div>
   <div class="hero-inner">
-    <div class="hero-pill"><span>🏥</span><strong>재활센터</strong><span>물리치료실 고객만족도 조사</span></div>
+    <div class="hero-pill"><span>🏥</span><strong>튼튼병원</strong><span>재활/물리치료센터 고객만족도 조사</span></div>
     <div class="hero-icon">📋</div>
     <h1 class="hero-title">소중한 의견으로<br><em>더 나은 치료</em>를 만들겠습니다</h1>
-    <p class="hero-sub">응답 소요시간 약 3~5분 · 모든 응답은 익명으로 처리됩니다<br>설문 참여 시 음료 쿠폰을 드립니다 ☕</p>
+    <p class="hero-sub">응답 소요시간 약 3~5분 · 모든 응답은 익명으로 처리됩니다</p>
     <div class="progress-wrap">
       <div class="progress-labels">
         <span>진행률</span><span id="progressPct">0%</span>
@@ -903,7 +903,7 @@ body {
     <div class="s-card-body">
 
       <div class="q-block">
-        <div class="q-label"><span class="q-num">12</span> 재활센터를 지인에게 추천할 의향이 있으십니까? <span class="required-star">*</span><br><span style="font-size:11px;color:var(--muted);font-weight:400;margin-left:28px;">0 = 전혀 없음 &nbsp;/&nbsp; 10 = 매우 강하게 추천</span></div>
+        <div class="q-label"><span class="q-num">12</span> 튼튼병원 재활/물리치료센터를 지인에게 추천할 의향이 있으십니까? <span class="required-star">*</span><br><span style="font-size:11px;color:var(--muted);font-weight:400;margin-left:28px;">0 = 전혀 없음 &nbsp;/&nbsp; 10 = 매우 강하게 추천</span></div>
         <div class="nps-row" id="npsRow">
           <div class="nps-btn s0" onclick="selectNPS(0)">0</div>
           <div class="nps-btn s1" onclick="selectNPS(1)">1</div>
@@ -981,13 +981,6 @@ body {
       응답하신 내용은 물리치료실 서비스 개선에<br>
       소중하게 활용하겠습니다. 빠른 쾌유를 바랍니다. 💚
     </p>
-    <div class="reward-box">
-      <div class="reward-icon">☕</div>
-      <div class="reward-text">
-        <strong>음료 쿠폰 혜택 안내</strong>
-        <span>접수 데스크에서 이 화면을 보여주시면<br>음료 쿠폰을 드립니다!</span>
-      </div>
-    </div>
     <button class="btn-reset" onclick="resetSurvey()">🔄 새로 응답하기</button>
   </div>
 
@@ -1153,7 +1146,7 @@ function dlQR() {
   const canvas = document.querySelector('#qrcode canvas');
   if (!canvas) { alert('먼저 QR코드를 생성해주세요'); return; }
   const a = document.createElement('a');
-  a.download = '재활센터_고객만족도_QR.png';
+  a.download = '튼튼병원_고객만족도_QR.png';
   a.href = canvas.toDataURL(); a.click();
 }
 
@@ -1163,7 +1156,7 @@ function printQR() {
   const w = window.open('');
   w.document.write(`<html><head><title>QR 인쇄</title></head><body style="text-align:center;font-family:sans-serif;padding:48px;">
     <img src="${canvas.toDataURL()}" style="width:260px;border:3px solid #dde5ea;border-radius:12px;padding:12px;">
-    <h2 style="margin-top:20px;color:#1b2d45;">재활센터 고객만족도 설문</h2>
+    <h2 style="margin-top:20px;color:#1b2d45;">튼튼병원 재활/물리치료센터 고객만족도 설문</h2>
     <p style="color:#6e8394;font-size:14px;">스마트폰으로 스캔하여 설문에 참여해주세요</p>
     <script>window.onload=()=>window.print()<\/script></body></html>`);
 }
@@ -1193,17 +1186,10 @@ function printPoster() {
     <div class="p-top">
       <div class="p-icon">📋</div>
       <div class="p-title">고객만족도 설문</div>
-      <div class="p-sub">물리치료실 서비스 개선을 위한 소중한 의견</div>
+      <div class="p-sub">튼튼병원 재활/물리치료센터 서비스 개선을 위한 소중한 의견</div>
     </div>
     <div class="qr-wrap"><img src="${canvas.toDataURL()}" style="width:180px;display:block;"></div>
     <div class="p-desc">📱 스마트폰 카메라로 QR코드를 스캔하시면<br>설문 페이지로 바로 연결됩니다<br><br>⏱ 소요 시간 약 3~5분 · 완전 익명 처리</div>
-    <div class="p-reward">
-      <div class="p-reward-icon">☕</div>
-      <div class="p-reward-txt">
-        <strong>참여 감사 혜택!</strong>
-        <span>설문 완료 후 접수 데스크에서<br>음료 쿠폰을 받으실 수 있습니다</span>
-      </div>
-    </div>
     <div class="p-phone">문의: ☎ 043-000-0000 (평일 09:00~18:00)</div>
   </div>
   <script>window.onload=()=>window.print()<\/script></body></html>`);
